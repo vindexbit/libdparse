@@ -1077,6 +1077,8 @@ class XMLPrinter : ASTVisitor
 	override void visit(const Index index)
 	{
 		output.writeln("<index>");
+		if (index.name != tok!"")
+			visit(index.name);
 		if (index.high)
 		{
 			output.writeln("<low>");

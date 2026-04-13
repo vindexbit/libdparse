@@ -1030,12 +1030,12 @@ final class AtAttribute : BaseNode
 {
     override void accept(ASTVisitor visitor) const
     {
-        mixin (visitIfNotNull!(templateInstance, argumentList, templateSingleArgument));
+        mixin (visitIfNotNull!(templateInstance, namedArgumentList, templateSingleArgument));
     }
 
-    /// Set for all of `@identifier(argumentList)`,
-    /// `@templateInstance!T(argumentList)` and `@(argumentListInParens)`.
-    ArgumentList argumentList;
+    /// Set for all of `@identifier(namedArgumentList)`,
+    /// `@templateInstance!T(namedArgumentList)` and `@(namedArgumentListInParens)`.
+    NamedArgumentList namedArgumentList;
     /// When there is at least one template argument (`@id!T` or `@id!(T, U)`,
     /// etc.), this is set instead of $(LREF identifier).
     /// For regular `@identifier` or `@fn(args)` UDAs without template arguments,
@@ -2231,8 +2231,9 @@ final class Index : BaseNode
 {
     override void accept(ASTVisitor visitor) const
     {
-        mixin (visitIfNotNull!(low, high));
+        mixin (visitIfNotNull!(name, low, high));
     }
+    /** */ Token name;
     /** */ ExpressionNode low;
     /** */ ExpressionNode high;
     mixin OpEquals;

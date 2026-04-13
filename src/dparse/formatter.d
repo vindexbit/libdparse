@@ -497,7 +497,7 @@ class Formatter(Sink)
 
         /**
         FunctionCallExpression functionCallExpression;
-        ArgumentList argumentList;
+        NamedArgumentList namedArgumentList;
         Token identifier;
         **/
 
@@ -508,7 +508,7 @@ class Formatter(Sink)
             if (templateInstance) format(templateInstance);
             if (useParen)
                 put("(");
-            if(argumentList) format(argumentList);
+            if(namedArgumentList) format(namedArgumentList);
             if (useParen)
                 put(")");
         }
@@ -1879,6 +1879,11 @@ class Formatter(Sink)
 
     void format(const Index index)
     {
+        if (index.name != tok!"")
+        {
+            format(index.name);
+            put(": ");
+        }
         format(index.low);
         if (index.high !is null)
         {

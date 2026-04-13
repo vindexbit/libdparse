@@ -1224,8 +1224,8 @@ class Parser
      *
      * $(GRAMMAR $(RULEDEF atAttribute):
      *       $(LITERAL '@') $(LITERAL Identifier)
-     *     | $(LITERAL '@') $(LITERAL Identifier) $(LITERAL '$(LPAREN)') $(RULE argumentList)? $(LITERAL '$(RPAREN)')
-     *     | $(LITERAL '@') $(LITERAL '$(LPAREN)') $(RULE argumentList) $(LITERAL '$(RPAREN)')
+     *     | $(LITERAL '@') $(LITERAL Identifier) $(LITERAL '$(LPAREN)') $(RULE namedArgumentList)? $(LITERAL '$(RPAREN)')
+     *     | $(LITERAL '@') $(LITERAL '$(LPAREN)') $(RULE namedArgumentList) $(LITERAL '$(RPAREN)')
      *     | $(LITERAL '@') $(RULE templateInstance)
      *     | $(LITERAL '@') $(RULE templateSingleArgument)
      *     ;)
@@ -1255,14 +1255,14 @@ class Parser
                 advance(); // (
                 node.useParen = true;
                 if (!currentIs(tok!")"))
-                    mixin(parseNodeQ!(`node.argumentList`, `ArgumentList`));
+                    mixin(parseNodeQ!(`node.namedArgumentList`, `NamedArgumentList`));
                 mixin(tokenCheck!")");
             }
             break;
         case tok!"(":
             advance();
             node.useParen = true;
-            mixin(parseNodeQ!(`node.argumentList`, `ArgumentList`));
+            mixin(parseNodeQ!(`node.namedArgumentList`, `NamedArgumentList`));
             mixin(tokenCheck!")");
             break;
         default:
@@ -4408,7 +4408,7 @@ class Parser
      * Parses an Index
      *
      * $(GRAMMAR $(RULEDEF index):
-     *     $(RULE assignExpression) ($(LITERAL '..') $(RULE assignExpression))?
+     *     ($(RULE identifier) $(LITERAL ':'))? $(RULE assignExpression) ($(LITERAL '..') $(RULE assignExpression))?
      *     ;
      * )
      */
@@ -4417,6 +4417,12 @@ class Parser
         mixin(traceEnterAndExit!(__FUNCTION__));
         auto startIndex = index;
         auto node = allocator.make!Index();
+        if (startsWith(tok!"identifier", tok!":"))
+        {
+            node.name = current();
+            advance(); // identifier
+            advance(); // :
+        }
         mixin(parseNodeQ!(`node.low`, `AssignExpression`));
         if (currentIs(tok!".."))
         {

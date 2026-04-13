@@ -1,5 +1,15 @@
+# Named arguments in UDAs
+//atAttribute[identifier='UDA']//namedArgument[identifier='x']
+//atAttribute[identifier='UDA']//namedArgument[identifier='y']
+# Named arguments in function calls
 //functionCallExpression[unaryExpression//identifier='b']//namedArgument[identifier='x']
 //functionCallExpression[unaryExpression//identifier='c']//namedArgument[identifier='x']
 //functionCallExpression[unaryExpression//identifier='c']//namedArgument[identifier='y']
 //functionCallExpression[unaryExpression//identifier='d']//namedTemplateArgument[identifier='a']
 //functionCallExpression[unaryExpression//identifier='d']//namedTemplateArgument[identifier='b']
+# Mixed positional and named arguments
+//functionCallExpression[unaryExpression//identifier='e']//namedArgument[identifier='c']
+//functionCallExpression[unaryExpression//identifier='e']//namedArgument[identifier='d']
+# Named arguments in index expressions
+//indexExpression[unaryExpression//identifier='matrix']//index/identifier[text()='row']
+//indexExpression[unaryExpression//identifier='matrix']//index/identifier[text()='col']
